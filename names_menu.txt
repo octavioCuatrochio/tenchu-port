@@ -1,0 +1,37 @@
+# Real names for MENU.EXE symbols: <PS1 address> <name> [type] [host].  Re-run TENCHU_PROG=menu tools/gen.sh.
+# Unnamed MENU game functions are menu_XXXXXXXX (MAIN's are func_XXXXXXXX: every program loads at 0x80011000).
+0x80022358 menu_main            # MENU's main(): title / demo movies / mission select loop
+0x80016924 Menu_RunProgram      # (id) 0x10 MENU, 0x11 MAIN, 0x12 ENDING: shuts the libraries down, runs RUN.EXE
+0x8001611C Menu_ExecViaRun      # (path, stack, stacksize): library shutdown, Menu_SetRunTarget, then RUN.EXE
+0x80024ABC Menu_SetRunTarget    # writes 0xDEF0C0DE and the target EXE name at 0x80100000 for RUN.EXE
+0x80024A34 Menu_LoadExec        # CdReadExec + Exec
+# Sony libraries without a ghidra_psx_ldr name (identified by code and by MAIN's calls)
+0x80026438 PCclose
+0x8002661C PCinit
+0x80026700 PCwrite
+0x80029C88 StUnSetRing
+0x8002C318 GsSetNearClip        # (stores 0x80096018) -- one of GsSetNearClip/FarClip, see devkit notes
+0x8002C4B8 GsSetProjection
+0x8002CB48 GsDrawOt
+0x8002CDE8 GsSetWorkBase
+0x8002CDF8 GsGetWorkBase
+0x8002FDA8 SsInit
+0x8002FEC8 SsQuit
+0x800348C8 SsSetMono
+0x800348D8 SsSetStereo
+0x800376D0 puts
+0x80048B48 SetPolyFT4
+0x80048B68 SetPolyGT4
+0x80049724 MemCardInit
+0x80049750 MemCardEnd
+0x80049770 MemCardStart
+0x800497C0 MemCardStop
+0x80049A24 MemCardAccept
+0x80049CAC MemCardOpen
+0x80049DDC MemCardClose
+0x8004A1FC MemCardReadFile
+0x8004A424 MemCardWriteFile
+0x8004A86C MemCardSync
+0x8004A97C MemCardCreateFile
+0x8004AAE8 MemCardDeleteFile
+0x8004AC04 MemCardFormat

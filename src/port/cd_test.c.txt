@@ -1,0 +1,64 @@
+/* Tenchu PC port: startup test.
+ * Opens your own disc image through PsyCross's libcd, finds the game's files,
+ * and draws a test frame through the PS1 graphics API (libgpu).
+ * usage: tenchu "<path>/Tenchu - Stealth Assassins (USA).bin" [--no-window]
+ */
+#include <stdio.h>
+#include <string.h>
+#include "psx.h"
+
+extern void PsyX_CDFS_Init(const char* imageFileName, int track, int sectorSize);
+
+static const char* files[] = {
+    "\\SYSTEM.CNF;1", "\\TENCHU\\MAIN.EXE;1", "\\TENCHU\\MENU.EXE;1",
+    "\\TENCHU\\DATA.VOL;1", "\\TENCHU\\XA\\MUSIC.XA;1", "\\TENCHU\\MOVIE\\OPEN06.STR;1",
+};
+
+int main(int argc, char** argv)
+{
+    if (argc < 2) { fprintf(stderr, "usage: %s <disc.bin> [--no-window]\n", argv[0]); return 1; }
+    int window = !(argc > 2 && strcmp(argv[2], "--no-window") == 0);
+
+    if (window) PsyX_Initialise("Tenchu: Stealth Assassins (PC)", 640, 480, 0);
+    PsyX_CDFS_Init(argv[1], 0, 0);
+    CdInit();
+
+    int found = 0;
+    for (unsigned i = 0; i < sizeof(files) / sizeof(files[0]); i++) {
+        CdlFILE f;
+        if (CdSearchFile(&f, (char*)files[i])) {
+            printf("  found %-28s sector %6d  %9lu bytes\n", files[i], CdPosToInt(&f.pos), (unsigned long)f.size);
+            found++;
+        } else printf("  MISSING %s\n", files[i]);
+    }
+    printf("CD: %d/%d files found\n", found, (int)(sizeof(files) / sizeof(files[0])));
+    if (!window) return found == (int)(sizeof(files) / sizeof(files[0])) ? 0 : 1;
+
+    /* Classic PS1 double-buffered setup, exactly as a PsyQ game does it */
+    ResetGraph(0);
+    SetGraphDebug(0);
+    DISPENV disp[2]; DRAWENV draw[2];
+    SetDefDispEnv(&disp[0], 0, 0, 320, 240);   SetDefDrawEnv(&draw[0], 0, 240, 320, 240);
+    SetDefDispEnv(&disp[1], 0, 240, 320, 240); SetDefDrawEnv(&draw[1], 0, 0, 320, 240);
+    for (int i = 0; i < 2; i++) { draw[i].isbg = 1; setRGB0(&draw[i], 10, 10, 30); }
+    SetDispMask(1);
+
+    for (int frame = 0, buf = 0; frame < 600; frame++, buf ^= 1) {
+        POLY_G3 tri; TILE tile;
+        setPolyG3(&tri);
+        setXY3(&tri, 160, 40, 60, 200, 260, 200);
+        setRGB0(&tri, 200, 30, 30); setRGB1(&tri, 30, 200, 30); setRGB2(&tri, 30, 30, 200);
+        setTile(&tile); setXY0(&tile, 10 + frame % 280, 220); setWH(&tile, 30, 10); setRGB0(&tile, 255, 255, 255);
+
+        PsyX_BeginScene();
+        PutDrawEnv(&draw[buf]);
+        DrawPrim(&tri);
+        DrawPrim(&tile);
+        DrawSync(0);
+        VSync(0);
+        PutDispEnv(&disp[buf]);
+        PsyX_EndScene();
+    }
+    PsyX_Shutdown();
+    return 0;
+}

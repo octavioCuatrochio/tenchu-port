@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- launcher icon: a shuriken on a night-blue disc -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FF1B2236" android:pathData="M24,2 A22,22 0 1,1 23.99,2 Z" />
+    <path android:fillColor="#FFD8DCE6"
+        android:pathData="M24,6 L27.5,20.5 L42,24 L27.5,27.5 L24,42 L20.5,27.5 L6,24 L20.5,20.5 Z" />
+    <path android:fillColor="#FFB3202A" android:pathData="M24,20.5 A3.5,3.5 0 1,1 23.99,20.5 Z" />
+</vector>

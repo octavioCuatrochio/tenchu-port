@@ -1,0 +1,30 @@
+# build outputs
+build/
+build-*/
+android/out/
+*.apk
+*.idsig
+
+# downloaded SDK / library archives (android/build-apk.sh fetches them)
+android/deps/*.tar.gz
+android/deps/*.zip
+android/deps/*.jar
+
+# signing key (android/build-apk.sh makes a debug one when missing)
+*.keystore
+
+# game data and personal files: never commit the disc image or anything from it
+*.bin
+*.cue
+*.iso
+*.img
+*.MCD
+*.mcd
+*.ppm
+*.log
+
+# PsyCross's own upstream git data (the vendored copy carries the port's changes)
+third_party/PsyCross/.git-upstream/
+
+__pycache__/
+*.pyc

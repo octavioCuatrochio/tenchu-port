@@ -1,0 +1,38 @@
+# Real names for ENDING.EXE symbols: <PS1 address> <name> [type] [host].  Re-run TENCHU_PROG=ending tools/gen.sh.
+# Unnamed ENDING game functions are ending_XXXXXXXX (MAIN's are func_XXXXXXXX: every program loads at 0x80011000).
+# ENDING shares most of its code with MENU.EXE (same functions at other addresses: menu_XXXXXXXX in comments).
+0x8001A75C ending_main          # ENDING's main(): ending movie, credits, "continue?" -> MAIN (next game) or MENU
+0x800167E0 Ending_RunProgram    # (id) 0x10 MENU, 0x11 MAIN, 0x12 ENDING  (menu Menu_RunProgram)
+0x80015FD8 Ending_ExecViaRun    # library shutdown, Ending_SetRunTarget, RUN.EXE (menu Menu_ExecViaRun)
+0x80018D9C Ending_SetRunTarget  # 0xDEF0C0DE + target name at 0x80100000 (menu Menu_SetRunTarget)
+0x80018D14 Ending_LoadExec      # CdReadExec + Exec (menu Menu_LoadExec)
+# Sony libraries without a ghidra_psx_ldr name (same library build as MENU's; see names_menu.txt)
+0x8001D228 PCclose
+0x8001D40C PCinit
+0x8001D4F0 PCwrite
+0x80020A78 StUnSetRing
+0x80023168 GsSetNearClip
+0x80023308 GsSetProjection
+0x80023998 GsDrawOt
+0x80023C38 GsSetWorkBase
+0x80023C48 GsGetWorkBase
+0x80026BF8 SsInit
+0x80026D18 SsQuit
+0x8002B718 SsSetMono
+0x8002B728 SsSetStereo
+0x8002E768 strlen
+0x80040698 SetPolyFT4
+0x800406B8 SetPolyGT4
+0x80041274 MemCardInit
+0x800412A0 MemCardEnd
+0x800412C0 MemCardStart
+0x80041310 MemCardStop
+0x80041574 MemCardAccept
+0x800417FC MemCardOpen
+0x8004192C MemCardClose
+0x80041D4C MemCardReadFile
+0x80041F74 MemCardWriteFile
+0x800423BC MemCardSync
+0x800424CC MemCardCreateFile
+0x80042638 MemCardDeleteFile
+0x80042754 MemCardFormat

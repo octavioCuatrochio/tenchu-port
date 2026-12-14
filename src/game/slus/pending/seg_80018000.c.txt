@@ -1,0 +1,217 @@
+/* PS1 0x8001812C */
+void slus_8001812C(u16 param_1)
+{
+  u16 uVar1;
+  GsCOORDINATE2 *pGVar2;
+  GsCOORDINATE2 *pGVar3;
+  u8 uVar4;
+  short sVar5;
+  u32 *puVar6;
+  u32 uVar7;
+  int iVar8;
+  u32 uVar9;
+  int iVar10;
+  GsIMAGE GStack_38;
+  iVar10 = 0xa0;
+  if ((*(short *)0x8004C2ECu) != 0) {
+    iVar10 = 0x140;
+  }
+  if (pGRam8004c2f0 == (GsCOORDINATE2 *)P(0x0)) {
+    puVar6 = slus_800155A8(((char *)0x80011848u /* "K:\\WORK\\CDIMAGE\\DEMO\\start\\fadeio.tim" */));
+    slus_80015110((int)puVar6,&GStack_38);
+    slus_80014EE4((int)puVar6);
+    pGRam8004c2f0 = slus_800146B4((u32 *)P(0x0),(u16 *)P(&GStack_38));
+    pGRam8004c2f0[1].coord.t[0] = pGRam8004c2f0[1].coord.t[0] | 0x60000000;
+  }
+  pGVar2 = pGRam8004c2f0;
+  uVar9 = pGRam8004c2f0[1].coord.t[0] & 0x8fffffff;
+  pGRam8004c2f0[1].coord.t[0] = uVar9;
+  if ((int)((u32)param_1 << 0x10) < 1) {
+    uVar7 = 0x50000000;
+  }
+  else {
+    uVar7 = 0x60000000;
+  }
+  pGVar2[1].coord.t[0] = uVar9 | uVar7;
+  pGVar3 = pGRam8004c2f0;
+  pGVar2 = pGRam8004c2f0 + 1;
+  iVar8 = (int)(short)param_1;
+  if (iVar8 < 0) {
+    iVar8 = -iVar8;
+  }
+  uVar4 = (u8)iVar8;
+  *(u8 *)P(pGRam8004c2f0[1].workm.m[1] + 2) = uVar4;
+  *(u8 *)P((int)pGVar3[1].workm.m[1] + 3) = uVar4;
+  *(u8 *)P(pGVar3[1].workm.m[1] + 1) = uVar4;
+  uVar1 = *(u16 *)P((int)pGVar3[1].coord.t + 10);
+  *(u16 *)P((int)pGVar3[1].coord.t + 6) = 0xff88;
+  if (-0x79 < (int)(uVar1 + 0x78)) {
+    do {
+      *(short *)P(pGVar3[1].coord.t + 1) = (short)-iVar10;
+      iVar8 = -iVar10;
+      while (iVar8 <= iVar10) {
+        GsSortSprite((GsSPRITE *)P((pGVar2->coord).t),((GsOT *)P(P(*(u32 *)0x8004C330u))),1);
+        sVar5 = (short)pGVar3[1].coord.t[1] + (short)pGVar3[1].coord.t[2];
+        *(short *)P(pGVar3[1].coord.t + 1) = sVar5;
+        iVar8 = (int)sVar5;
+      }
+      sVar5 = *(short *)P((int)pGVar3[1].coord.t + 6) + *(short *)P((int)pGVar3[1].coord.t + 10);
+      *(short *)P((int)pGVar3[1].coord.t + 6) = sVar5;
+    } while ((int)sVar5 <= (int)(*(u16 *)P((int)pGVar3[1].coord.t + 10) + 0x78));
+  }
+  return;
+}
+
+/* PS1 0x800182CC */
+void slus_800182CC(int param_1,int param_2)
+{
+  int iVar1;
+  u32 uVar2;
+  int unaff_s2 = 0;  /*CHECK a register the caller left: 0 assumed*/
+  iVar1 = 0x80;
+  uVar2 = 0;
+  SetDispMask(1);
+  do {
+    slus_80013714();
+    ((*((u8 *)P(P(*(u32 *)0x8004C35Cu)))))(0);
+    slus_8001812C((u16)iVar1);
+    if (uVar2 == 1) {
+      unaff_s2 = unaff_s2 + 1;
+      if (param_2 < unaff_s2) {
+        uVar2 = 2;
+      }
+    }
+    else if (uVar2 < 2) {
+      if ((uVar2 == 0) && (iVar1 = iVar1 - param_1, iVar1 < 1)) {
+        iVar1 = 0;
+        uVar2 = 1;
+LAB_800183a0:
+        unaff_s2 = 0;
+      }
+    }
+    else if ((uVar2 == 2) && (iVar1 = iVar1 + param_1, 0x7f < iVar1)) {
+      iVar1 = 0x80;
+      uVar2 = 3;
+      goto LAB_800183a0;
+    }
+    slus_80013790(0);
+    if (uVar2 == 3) {
+      slus_8001855C();
+      SetDispMask(0);
+      return;
+    }
+  } while( true );
+}
+
+/* PS1 0x8001885C */
+void slus_8001885C(int param_1)
+{
+  u16 uVar1;
+  short sVar2;
+  short sVar3;
+  u_short uVar4;
+  u32 *puVar5;
+  int iVar6;
+  char cVar7;
+  short sVar8;
+  u32 tp;
+  u32 uVar9;
+  short sVar10;
+  int iVar11;
+  short sVar12;
+  int iVar13;
+  u8 bVar14;
+  short sVar15;
+  char cVar16;
+  int iVar17;
+  int iVar18;
+  GsIMAGE GStack_48;
+  if (param_1 == 0) {
+    iVar18 = 0;
+    do {
+      iVar11 = 0;
+      iVar6 = 0;
+      do {
+        GsSortPoly((void *)P((((iVar18 << 0x10) >> 0xd) + (iVar6 >> 0x10)) * 0x28 + -0x7ff7e338),
+                   ((GsOT *)P(P(*(u32 *)0x8004C330u))),2);
+        iVar11 = iVar11 + 1;
+        iVar6 = iVar11 * 0x10000;
+      } while (iVar11 * 0x10000 >> 0x10 < 8);
+      iVar18 = iVar18 + 1;
+    } while (iVar18 * 0x10000 >> 0x10 < 8);
+  }
+  else if (param_1 < 1) {
+    if (param_1 == -1) {
+      GsInitGraph2(0x280,0xf0,4,1,0);
+      GsInit3D();
+      (*(u16 *)0x8004C2ECu) = 1;
+      puVar5 = slus_800155A8(((char *)0x800118E4u /* "K:\\WORK\\CDIMAGE\\DEMO\\start\\warn.tim" */));
+      slus_80015110((int)puVar5,&GStack_48);
+      slus_80014EE4((int)puVar5);
+      iVar18 = 0;
+      GStack_48.ph = 0xf0;
+      uVar1 = GStack_48.pw >> 3;
+      tp = (u16)GStack_48.pmode & 3;
+      GStack_48.py = GStack_48.py + 8;
+      do {
+        iVar6 = 0;
+        sVar2 = (short)iVar18;
+        do {
+          sVar15 = (short)iVar6;
+          (*(int *)0x8004C360u) = (sVar2 * 8 + (int)sVar15) * 0x28 + -0x7ff7e338;
+          slus_8003D984((*(int *)0x8004C360u));
+          *(u8 *)P((*(int *)0x8004C360u) + 4) = 0x80;
+          *(u8 *)P((*(int *)0x8004C360u) + 5) = 0x80;
+          sVar12 = sVar15 * 0x50 + -0x140;
+          *(u8 *)P((*(int *)0x8004C360u) + 6) = 0x80;
+          iVar11 = (*(int *)0x8004C360u);
+          sVar8 = sVar2 * 0x1e + -0x78;
+          sVar10 = (sVar15 + 1) * 0x50 + -0x140;
+          sVar3 = (sVar2 + 1) * 0x1e + -0x78;
+          *(short *)P((*(int *)0x8004C360u) + 8) = sVar12;
+          *(short *)P(iVar11 + 10) = sVar8;
+          *(short *)P(iVar11 + 0x10) = sVar10;
+          *(short *)P(iVar11 + 0x12) = sVar8;
+          *(short *)P(iVar11 + 0x18) = sVar12;
+          *(short *)P(iVar11 + 0x1a) = sVar3;
+          *(short *)P(iVar11 + 0x20) = sVar10;
+          *(short *)P(iVar11 + 0x22) = sVar3;
+          iVar11 = (u32)GStack_48.pw * (int)sVar15;
+          if (iVar11 < 0) {
+            iVar11 = iVar11 + 7;
+          }
+          iVar13 = (u32)GStack_48.ph * (int)sVar2;
+          uVar9 = (u32)(u16)GStack_48.px;
+          if (iVar13 < 0) {
+            iVar13 = iVar13 + 7;
+          }
+          iVar17 = (u32)(u16)GStack_48.py + (iVar13 >> 3);
+          uVar4 = GetClut((int)GStack_48.cx,(int)GStack_48.cy);
+          iVar13 = (int)((uVar9 + (iVar11 >> 3)) * 0x10000) >> 0x10;
+          *(u_short *)P((*(int *)0x8004C360u) + 0xe) = uVar4;
+          uVar4 = GetTPage(tp,0,iVar13,iVar17 * 0x10000 >> 0x10);
+          iVar11 = (*(int *)0x8004C360u);
+          bVar14 = (u8)(iVar13 << (2 - tp & 0x1f)) & (char)(1 << (8 - tp & 0x1f)) - 1U;
+          *(u_short *)P((*(int *)0x8004C360u) + 0x16) = uVar4;
+          *(u8 *)P(iVar11 + 0xc) = bVar14;
+          cVar16 = (char)iVar17;
+          *(char *)P((*(int *)0x8004C360u) + 0xd) = cVar16;
+          cVar7 = bVar14 + ((char)uVar1 << (2 - tp & 0x1f));
+          *(char *)P((*(int *)0x8004C360u) + 0x14) = cVar7;
+          *(char *)P((*(int *)0x8004C360u) + 0x15) = cVar16;
+          *(u8 *)P((*(int *)0x8004C360u) + 0x1c) = bVar14;
+          *(char *)P((*(int *)0x8004C360u) + 0x1d) = cVar16 + '\x1e';
+          *(char *)P((*(int *)0x8004C360u) + 0x24) = cVar7;
+          iVar6 = iVar6 + 1;
+          *(char *)P((*(int *)0x8004C360u) + 0x25) = cVar16 + '\x1e';
+        } while (iVar6 * 0x10000 >> 0x10 < 8);
+        iVar18 = iVar18 + 1;
+      } while (iVar18 * 0x10000 >> 0x10 < 8);
+    }
+  }
+  else if (param_1 == 1) {
+    (*(u16 *)0x8004C2ECu) = 0;
+  }
+  return;
+}
+

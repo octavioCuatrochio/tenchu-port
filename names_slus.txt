@@ -1,0 +1,24 @@
+# Real names for SLUS_007.06 (the disc's boot EXE) symbols: <PS1 address> <name> [type] [host].
+# Unnamed game functions are slus_XXXXXXXX. 45 of SLUS's 50 reachable functions are byte-identical to MENU's /
+# ENDING's (~/tenchu/project-slus/slus_counterparts.tsv); 96 game functions are dead code (see src/game/slus/dead.c).
+0x80018774 slus_main          # SLUS main(): logo movies ACT_US1.STR, SME.STR, then MENU
+0x800162DC Slus_RunProgram    # (id) 0x10 MENU ... (ENDING Ending_RunProgram)
+0x80015AD4 Slus_ExecViaRun    # library shutdown, Slus_SetRunTarget, RUN.EXE
+0x8001871C Slus_SetRunTarget  # 0xDEF0C0DE + target name at 0x80100000
+0x80018694 Slus_LoadExec      # CdReadExec + Exec
+# Sony libraries without a ghidra_psx_ldr name (call sites aligned with ENDING's identical functions)
+0x8001A708 PCinit
+0x8001DD74 StUnSetRing
+0x80020464 GsSetNearClip
+0x80020604 GsSetProjection
+0x80020C94 GsDrawOt
+0x80020F34 GsSetWorkBase
+0x80023EE4 SsInit
+0x80024004 SsQuit
+0x80028A04 SsSetMono
+0x80028A14 SsSetStereo
+0x8002BA54 strlen
+0x8003E560 MemCardInit
+0x8003E58C MemCardEnd
+0x8003E5AC MemCardStart
+0x8003E5FC MemCardStop

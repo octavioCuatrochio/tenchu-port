@@ -1,0 +1,68 @@
+# Real names for game symbols: <PS1 address> <name>.  Re-run tools/gen.sh after editing.
+0x800158DC tenchu_main          # the game's main(); renamed so it does not clash with the PC entry point
+0x80016318 Mem_GetFreeTotal     # returns free heap bytes (shown by the debug line "free memory %d(...)")
+0x800162CC Mem_GetLargestFree   # returns the largest free heap block ("max block %d")
+0x80011004 s_fmtFreeMemory char %s[]
+0x80095AE4 g_adtPadRead u32 %s   # code address of the pad-read function
+0x8001A994 InitPadAndMemCard    # MemCardInit/Start, PadInitDirect on the two receive buffers, optional analog mode
+0x800BC2E0 g_padRecvBuf         # 2 x 0x22 bytes: controller receive buffers for ports 1 and 2 (PadInitDirect)
+0x80015B9C Mem_Alloc            # first-fit heap allocator; "OUT OF MEMORY" halts the game
+0x800163AC Mem_Free             # merges with free neighbours; "DOUBLE MEMORY RELEASE"
+0x80016278 Mem_InitHeap         # (base, bytes); base 0 = default heap
+0x8001635C Mem_AllocFill        # (bytes, fill byte)
+0x800164BC Fatal                # shows a message and stops forever
+0x80095348 g_heapHead u32 %s   # MemBlock*
+0x8005DCCC AdtPrintf            # Acquire debug/message box; "%#" no wait, "%$" short
+0x8008CE80 g_adtDisabled        # 1 = AdtPrintf shows nothing
+0x80018868 InitFileSystem       # mode 2 = CD (always on retail); 0/1 = dev-kit PC link / RAM disk
+0x8009536C g_fsMode
+0x8005DA84 Cd_InitHandles
+0x8005D5EC Cd_Open
+0x8005D904 Cd_Read
+0x8005D9A8 Cd_Seek
+0x8005D6F4 Cd_ReadSectors
+0x800C0978 g_cdHandles CdHandle %s[10]
+0x8005D1F4 AfsInit
+0x8005D534 AfsReadHeader
+0x8005CCC4 AfsGetEntry          # loads the index ("AfsGetEntry"/"AfsGetEnty" messages)
+0x8005CEF8 AfsFindEntry
+0x8005D128 AfsOpenVolume
+0x8005D2A8 AfsOpen
+0x8005D344 AfsClose
+0x8005D37C AfsFileSize
+0x8005D3BC AfsRead
+0x800B9CF8 g_dataVolume AfsVolume %s   # TENCHU\DATA.VOL
+0x80017878 Coord_ApplyRotation  # coord matrix = RotMatrixYXZ(rot); marks it dirty. 68 callers
+0x800164C4 InitGraphics         # libgs display/3D set-up, fog, camera, the two ordering tables, font
+0x8005B390 SetDepthCue          # gte DQA/DQB
+0x8005DFD8 Adt_FntLoad          # FntLoad + remember for the message box
+0x8005DF50 Adt_FntOpen          # FntOpen + remember for the message box
+0x80095BF8 g_worldCoord GameCoord %s
+0x800B5CC8 g_fogParam GsFOGPARAM %s
+0x800B5CD8 g_view GsRVIEW2 %s
+0x80095C70 g_ot GsOT %s[2]
+0x800B5CF8 g_otTags GsOT_TAG %s[2][2048]   # one ordering table per display buffer
+0x8008CE60 g_adtFont s32 %s[8]    # FntOpen x, y, w, h, isbg, n; FntLoad VRAM x, y (kept for the message box)
+0x8005B384 g_fogDist0 s32 %s    # 1250 at start-up; stored inside func_8005B1E4's code on the PS1
+0x8005B388 g_fogDist1 s32 %s    # 150 at start-up
+0x8005B38C g_fogFlag s32 %s
+# ---- Sony library functions the PsyQ signatures did not name (identified from their code)
+0x8005E578 PCclose              # dev-kit PC file server: not used in a retail run
+0x8005E75C PCinit
+0x8005E840 PCread
+0x80063568 GsSetNearClip        # stores 0x800C40A0 (also set by GsInit3D)
+0x80063708 GsSetProjection
+0x80063D98 GsDrawOt
+0x80064038 GsSetWorkBase
+0x80064048 GsGetWorkBase
+0x8006CBF8 SsInit
+0x8006CD28 SsQuit
+0x80071158 SsSetMono
+0x80071168 SsSetStereo
+0x800741B8 abs
+0x80074258 memcmp               # byte compare of n bytes, returns the difference
+0x800744C8 strlen
+0x8007EDF8 SetSemiTrans
+0x8007EE28 SetPolyF4
+0x8007EE48 SetPolyFT4
+0x8007EE68 SetPolyGT4
